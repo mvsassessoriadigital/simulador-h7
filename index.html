@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haval H7 · Projeto de personalização · MCar</title>
+<meta name="claude:search" content="Simulador de personalização de carro da MCar Detalhamento Automotivo, feito sobre a foto real de uma GWM Haval H7. A pessoa escolhe películas, PPF, chrome delete e envelopamento em abas, liga e desliga cada serviço, toca nas peças e compara antes e depois. Visual escuro com azul, parecido com um configurador de carro, e um resumo que vira pedido de orçamento pelo WhatsApp.">
+<meta name="description" content="Simulador do seu projeto MCar na foto da sua GWM Haval H7: películas, PPF, chrome delete e envelopamento.">
+<meta name="theme-color" content="#05070b">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo-mcar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: configurador de oficina premium, direto, quase sem texto.
+   IDEA: a foto real do carro do cliente é a bancada; cada aba é um serviço da MCar que liga e desliga.
+   PICTURE: a própria foto, pintada peça por peça no navegador.
+   COLOUR and TYPE: azul MCar sobre fundo noite, Barlow Condensed itálico nos títulos, Montserrat no resto.
+   LAYOUT: abas em cima da foto, painel do passo ao lado (embaixo no celular), resumo com etiquetas e orçamento. */
+:root{--bg:#05070b;--bg2:#0b1018;--bg3:#101722;--line:rgba(255,255,255,.14);--line2:rgba(255,255,255,.07);--fg:#f3f6fa;--muted:#9aa6b6;--blue:#1673c4;--blue2:#5bbcff;--ok:#3ecf8e;--warn:#f2b33d;--wa:#25d366;
+--disp:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:"Montserrat","Segoe UI",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+button{font-family:inherit;color:inherit;cursor:pointer;font-size:inherit}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.disp{font-family:var(--disp);font-style:italic;font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:.01em}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(18px,env(safe-area-inset-left));border-bottom:1px solid var(--line2)}
+.top img{height:30px;width:auto;display:block}
+.top p{font-size:.8rem;color:var(--muted);text-align:right;line-height:1.3}
+.top p b{display:block;color:var(--fg);font-family:var(--disp);font-style:italic;font-weight:800;text-transform:uppercase;font-size:1.15rem;letter-spacing:.02em}
+
+.app{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(330px,1fr);gap:24px;max-width:1320px;margin:0 auto;padding:16px max(18px,env(safe-area-inset-left)) 32px;align-items:start}
+.stagecol{position:sticky;top:10px}
+@media (min-width:901px){.stage{width:min(100%,calc((100vh - 220px)*1208/906));margin:0 auto}@media (min-height:700px){aside .sum{position:sticky;bottom:10px;z-index:3;background:#08101b;box-shadow:0 -14px 24px #05070b}}}
+.tabs{display:grid;grid-template-columns:1fr .7fr 1.1fr 1.3fr;gap:6px;margin-bottom:10px}
+.tabs button{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:3px;padding:10px 6px 9px;text-align:center;min-height:56px}
+.tabs button b{display:block;font-family:var(--disp);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(1.05rem,1.55vw,1.3rem);line-height:1;color:#c9d2de}
+.tabs button span{display:none;font-size:.72rem;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs button[aria-selected=true]{background:#0f5fa8;border-color:#0f5fa8;box-shadow:0 6px 24px rgba(22,115,196,.35)}
+.tabs button[aria-selected=true] b{color:#fff}.tabs button[aria-selected=true] span{color:#fff}
+.tabs button i{position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:var(--ok);display:none}
+.tabs button.on i{display:block}
+.tabs button[aria-selected=true] i{background:#fff}
+.stage{position:relative;border:1px solid var(--line);background:#000;border-radius:4px;overflow:hidden}
+.cvs{position:relative;aspect-ratio:1208/906;width:100%;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.zm{position:absolute;inset:0;transform-origin:0 0;transition:transform .2s}
+.zm.arr{transition:none}
+.cvs.z{touch-action:none;cursor:grab}
+.zb{position:absolute;right:8px;top:8px;z-index:6;display:flex;flex-direction:column;gap:6px}
+.zb button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(5,7,11,.82);color:#fff;font-size:1.3rem;font-weight:700;line-height:1}
+.zb button:disabled{opacity:.35}
+.dsc{display:block;font-size:.72rem;opacity:.6;font-weight:400;margin-top:2px}
+.zm>img,.zm>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cvs>img:not(.wm),.cvs>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cvs canvas{opacity:0;transition:opacity .3s}
+.cvs.pronto canvas{opacity:1}
+.pts{position:absolute;inset:0;pointer-events:none}
+.pts span{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:rgba(5,7,11,.55);border:2px solid #fff;box-shadow:0 0 0 3px rgba(91,188,255,.45),0 2px 10px rgba(0,0,0,.5);animation:pop .25s ease-out}
+.pts span::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.cmp-on .pts{display:none}
+.wm{position:absolute;right:12px;bottom:10px;height:26px;width:auto;opacity:.85;pointer-events:none}
+.cmp{position:absolute;top:0;bottom:0;width:0;left:50%;display:none;z-index:5}
+.cmp i{position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.6)}
+.cmp b{position:absolute;top:50%;left:-20px;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:14px;cursor:ew-resize;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+.cmp-on .cmp{display:block}
+.lbl{position:absolute;top:10px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.65);padding:5px 8px;display:none;z-index:4}
+.lbl.a{left:10px}.lbl.d{right:10px}
+.cmp-on .lbl{display:block}
+.toast{position:absolute;left:50%;bottom:12px;max-width:calc(100% - 20px);width:max-content;translate:-50% 0;text-align:center;z-index:7;background:rgba(5,7,11,.9);border-left:3px solid var(--blue2);color:#fff;font-size:.82rem;font-weight:600;padding:9px 12px;border-radius:3px;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.carr{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(5,7,11,.85);border:1px solid var(--line);font-size:.8rem;padding:7px 12px;border-radius:20px;white-space:nowrap;z-index:4}
+.cvs.pronto .carr{display:none}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.seg button,.chip{background:transparent;border:0;padding:10px 14px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--muted);min-height:44px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.chip{border:1px solid var(--line);border-radius:3px;color:var(--fg)}
+.chip[aria-pressed=true]{border-color:var(--blue2);color:var(--blue2)}
+.ov{position:absolute;left:10px;top:10px;z-index:6;display:inline-flex;align-items:center;gap:8px;background:rgba(5,7,11,.82);border:1px solid var(--line);border-radius:30px;padding:0 14px 0 10px;min-height:40px;font-size:.78rem;font-weight:700}
+.ov i{width:14px;height:14px;border-radius:3px;border:1.5px solid var(--muted)}
+.ov[aria-pressed=true] i{background:#8fd0ff;border-color:#8fd0ff}
+.cmp-on~.ov,.ov[hidden]{display:none}
+.cap{font-size:.8rem;color:var(--muted);margin-top:8px}
+.cap b{color:var(--blue2)}
+
+.panel{display:flex;flex-direction:column;gap:14px}
+.step{border:1px solid var(--line);background:var(--bg2);border-radius:4px;padding:20px 20px 18px}
+.kick{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue2);font-weight:700}
+.step h2{font-size:clamp(2rem,3.2vw,2.6rem);margin:6px 0 12px}
+.sw{display:inline-flex;align-items:center;gap:10px;background:rgba(22,115,196,.12);border:1px solid rgba(91,188,255,.4);border-radius:30px;padding:6px 16px 6px 6px;font-weight:700;font-size:.88rem;min-height:44px}
+.sw i{width:44px;height:26px;border-radius:13px;background:#5a6678;position:relative;transition:background .2s;flex:none}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw[aria-checked=true] i{background:var(--blue)}
+.sw[aria-checked=true] i::after{transform:translateX(18px)}
+.desc{color:#c3ccd8;font-size:.9rem;margin:12px 0 4px}
+.lab{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:18px 0 8px}
+.ck{display:flex;flex-wrap:wrap;gap:8px}
+.ck button{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:3px;padding:9px 12px;font-weight:600;font-size:.86rem;min-height:44px;text-align:left}
+.ck button i{width:18px;height:18px;border:1.5px solid var(--muted);border-radius:3px;flex:none;position:relative}
+.ck button[aria-pressed=true]{border-color:rgba(91,188,255,.7);background:rgba(22,115,196,.14)}
+.ck button[aria-pressed=true] i{background:var(--blue);border-color:var(--blue)}
+.ck button[aria-pressed=true] i::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg)}
+.ck button.k{border-style:dashed}
+.ck button small{font-size:.72rem;color:var(--muted);font-weight:500}
+.lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.lv button{background:transparent;border:1px solid var(--line);border-radius:3px;padding:7px 2px;font-size:.9rem;font-weight:700;min-height:48px;line-height:1.1}
+.lv button small{display:block;font-weight:600;font-size:.6rem;color:var(--muted);margin-top:2px}
+.lv button small.w{color:var(--warn)}
+.lv button[aria-pressed=true]{background:#0f5fa8;border-color:#0f5fa8;color:#fff}
+.lv button[aria-pressed=true] small,.lv button[aria-pressed=true] small.w{color:#fff}
+.fin{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fin button{background:transparent;border:1px solid var(--line);border-radius:3px;padding:10px 12px;text-align:left;font-weight:700;font-size:.9rem;min-height:52px}
+.fin button small{display:block;font-weight:500;font-size:.74rem;color:var(--muted)}
+.fin button[aria-pressed=true]{border-color:var(--blue2);background:rgba(22,115,196,.16)}
+.opts.off{opacity:.45}
+.cores button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cmp:focus-visible{outline:0}.cmp:focus-visible b{outline:3px solid var(--blue2);outline-offset:3px}
+#step{scroll-margin-top:12px}
+.cores{display:flex;flex-wrap:wrap;gap:10px}
+.cores button{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.18);padding:0;position:relative;box-shadow:inset -6px -8px 14px rgba(0,0,0,.35),inset 5px 6px 10px rgba(255,255,255,.25)}
+.cores button[aria-pressed=true]{outline:2px solid var(--blue2);outline-offset:3px}
+.cx{position:relative;width:46px;height:46px;border-radius:50%;border:2px dashed rgba(255,255,255,.45);display:grid;place-items:center;background:conic-gradient(#e33,#ec3,#3c6,#3be,#55e,#d3d,#e33);cursor:pointer}
+.cx.on{border:2px solid #fff;outline:2px solid var(--blue2);outline-offset:3px}
+.cx span{font-size:1.3rem;font-weight:800;color:#fff;text-shadow:0 1px 4px #000}
+.cx input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.cx:focus-within{outline:3px solid #fff;outline-offset:3px}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.kp button{background:transparent;border:1px solid var(--line);border-radius:3px;padding:9px 10px;text-align:left;min-height:64px;line-height:1.2}
+.kp b{display:block;font-size:.86rem}.kp small{display:block;font-size:.72rem;color:var(--muted);margin-top:2px}.kp em{display:block;font-style:normal;font-weight:800;font-size:.84rem;color:var(--blue2);margin-top:4px}
+.kp button[aria-pressed=true]{background:#0f5fa8;border-color:#0f5fa8}.kp button[aria-pressed=true] small,.kp button[aria-pressed=true] em{color:#fff}
+.cornome{font-size:.82rem;color:#c3ccd8;margin-top:8px}
+.mini{font-size:.78rem;color:var(--muted);margin-top:12px}
+.prox{display:flex;justify-content:space-between;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line2)}
+.prox button{background:transparent;border:0;color:var(--blue2);font-weight:700;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;min-height:44px;padding:0 4px}
+.prox button:disabled{visibility:hidden}
+
+.sum{border:1px solid rgba(91,188,255,.35);background:linear-gradient(180deg,rgba(22,115,196,.12),rgba(22,115,196,.02));padding:18px 20px;border-radius:4px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(91,188,255,.45);border-radius:30px;padding:4px 4px 4px 14px;font-size:.82rem;color:#d6dfea;max-width:100%}
+.pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill b{color:#fff}
+.pill button{width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.1);font-size:1rem;line-height:1;flex:none}
+.vazio{color:var(--muted);font-size:.86rem}
+.tot{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 12px}
+.tot h3{font-family:var(--disp);font-style:italic;font-weight:800;text-transform:uppercase;font-size:1.5rem}
+.tot p{color:var(--muted);font-size:.84rem}
+.acts{display:flex;gap:8px}
+.cp{flex:none;width:54px;min-height:52px;border:1px solid var(--line);border-radius:3px;background:transparent;display:grid;place-items:center}
+.cp svg,.wa svg{width:20px;height:20px}
+.wa{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--wa);color:#04210f;border:0;font-weight:800;font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;min-height:52px;text-decoration:none;border-radius:3px}
+.foot{max-width:1320px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left)) 36px;font-size:.78rem;color:var(--muted)}
+.mbar{display:none}
+
+@media (max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:0}
+ .top{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px}
+ .top img{height:24px}.top p b{font-size:1rem}
+ .stagecol{position:sticky;top:0;z-index:20;background:var(--bg);margin:0 calc(-1*max(18px,env(safe-area-inset-left)));padding:8px max(10px,env(safe-area-inset-left)) 8px;border-bottom:1px solid var(--line2)}
+ .tabs{gap:4px;margin-bottom:8px;grid-template-columns:1fr .62fr 1fr 1.42fr}
+ .tabs button{padding:8px 3px 7px;min-height:48px}
+ .tabs button b{font-size:1rem}
+ .tabs button span{font-size:.64rem}
+ .tabs button i{top:4px;right:4px;width:7px;height:7px}
+ .cap{display:none}
+ .ov{min-height:36px;font-size:.72rem;left:6px;top:6px;padding:0 10px 0 8px}
+ .stage{width:min(100%,calc(34vh*1208/906));margin:0 auto}
+ .bar{margin-top:8px;gap:6px}
+ .bar .seg{flex:2 1 auto;display:flex}.bar .seg button{flex:1}
+ .bar .chip{flex:1 1 auto}
+ .bar .seg button,.bar .chip{padding:8px 8px;font-size:.74rem;letter-spacing:.02em;white-space:nowrap}
+ .cap{font-size:.76rem;margin-top:6px;text-align:center}
+ .wm{height:18px}
+ .pts span{width:20px;height:20px;margin:-10px 0 0 -10px}.pts span::after{left:6px;top:2px;width:4px;height:9px}
+ .step{padding:16px}
+ .sum{padding:16px}
+ #step{scroll-margin-top:calc(34vh + 200px)}
+ .foot{padding-bottom:96px}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:10px;align-items:center;background:rgba(5,7,11,.96);border-top:1px solid var(--line);padding:10px max(12px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-bottom))}
+ .mbar p{flex:1;font-size:.8rem;color:var(--muted);line-height:1.25}
+ .mbar p b{display:block;color:var(--fg);font-size:.9rem}
+ .mbar .wa{flex:none;padding:0 16px;font-size:.78rem;letter-spacing:.06em;min-height:48px}
+}
+@media (max-width:900px) and (max-height:520px){.stagecol{position:static}.stage{width:min(100%,calc(72vh*1208/906))}.mbar{display:none}.foot{padding-bottom:36px}}
+@media (max-width:400px){.tabs button b{font-size:.9rem}.tabs button span{display:none}.tabs button{min-height:46px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="img/logo-mcar.png" alt="MCar Detalhamento Automotivo" width="760" height="286">
+  <p>Projeto exclusivo<b>GWM Haval H7</b></p>
+</header>
+
+<main class="app">
+  <section class="stagecol" aria-label="Simulação">
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Serviços"></nav>
+    <div class="stage">
+      <div class="cvs" id="cvs">
+        <div class="zm" id="zm"><img id="base" src="img/frente.jpg" alt="GWM Haval H7 na simulação" width="1208" height="906">
+        <canvas id="cv" width="1208" height="906" aria-hidden="true"></canvas>
+        <div class="pts" id="pts"></div></div>
+        <div class="zb"><button type="button" id="zIn" aria-label="Aproximar">+</button><button type="button" id="zOut" aria-label="Afastar" disabled>−</button></div>
+        <span class="lbl a">Original</span><span class="lbl d">Com o projeto</span>
+        <div class="cmp" id="cmp" role="slider" tabindex="0" aria-label="Comparar original e projeto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i><b>&#8596;</b></div>
+        <img class="wm" src="img/logo-mcar.png" alt="">
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <div class="carr" id="carr">Preparando a simulação…</div>
+      </div>
+      <button type="button" class="ov" id="bVer" aria-pressed="true" hidden><i aria-hidden="true"></i>PPF em azul</button>
+    </div>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Vista">
+        <button type="button" data-v="frente" aria-pressed="true">Frente</button>
+        <button type="button" data-v="tras" aria-pressed="false">Traseira</button>
+      </div>
+      <button type="button" class="chip" id="bCmp" aria-pressed="false">Antes × depois</button>
+    </div>
+    <p class="cap" id="cap"></p>
+  </section>
+
+  <aside class="panel">
+    <section class="step" id="step" role="tabpanel"></section>
+    <section class="sum" aria-label="Resumo do projeto">
+      <div class="pills" id="pills" aria-live="polite"></div>
+      <div class="tot"><h3>Projeto completo</h3><p id="totn" aria-live="polite"></p></div>
+      <div class="acts">
+        <button type="button" class="cp" id="copiar" aria-label="Copiar o resumo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button>
+        <a class="wa" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.74c0 2.25.59 4.45 1.71 6.39L3.2 29l7.05-1.78a12.7 12.7 0 0 0 5.79 1.4h.01c7.03 0 12.74-5.71 12.74-12.75C28.8 8.7 23.08 3 16.04 3zm0 23.3h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.18 1.06 1.12-4.07-.25-.42a10.56 10.56 0 0 1-1.62-5.62c0-5.84 4.75-10.59 10.6-10.59 2.83 0 5.49 1.1 7.49 3.11a10.53 10.53 0 0 1 3.1 7.49c0 5.84-4.75 10.6-10.6 10.6zm5.81-7.93c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></svg>Pedir orçamento</a>
+      </div>
+    </section>
+  </aside>
+</main>
+<p class="foot">Simulação feita pela MCar Detalhamento Automotivo (Lages/SC) sobre a foto do carro. O tom real pode variar um pouco com a luz.</p>
+<div class="mbar" id="mbar"><p id="mtot"><b>Seu projeto</b>Nenhum serviço ainda</p><a class="wa" id="wa2" href="#" target="_blank" rel="noopener">Pedir orçamento</a></div>
+
+<script>
+{
+/* ===== carro: o que muda de um cliente para outro fica só aqui ===== */
+const CAR={marca:'GWM',nome:'Haval H7',wa:'5549991030674',
+ vistas:{
+  frente:{nome:'Frente',base:'img/frente.jpg',w:1208,h:906,fume:'img/frente-farol.webp',
+   pecas:['capo','paralama','portas','lattras','teto','espelho','pc','skidf','alarg','farol','moldura','quinas','conchas','colunas','embf','simbolo','envteto','envcol'],
+   vidros:{dia:'img/frente-m-vidro-dia.png',tras:'img/frente-m-vidro-tras.png',pb:'img/frente-m-vidro-pb.png'},
+   pts:{envteto:[67.3,11.5],envcol:[74.3,11.6],simbolo:[62.6,43],capo:[17.4,46.7],paralama:[39.3,52.6],portas:[79.1,39.7],lattras:[94.3,25.6],teto:[66.2,12.6],espelho:[67.3,29.2],pc:[31.5,83.4],skidf:[17.1,85.9],alarg:[65,67],farol:[28.1,59.8],moldura:[29.1,70.4],embf:[7.6,55.8],quinas:[92.8,32.6],conchas:[78.5,31.1],colunas:[85.7,18],'vidro-dia':[71.3,18.8],'vidro-tras':[83.7,17.4],'vidro-pb':[53.3,24.1]}},
+  tras:{nome:'Traseira',base:'img/tras.jpg',w:1208,h:906,fume:'img/tras-lanterna.webp',
+   pecas:['paralama','portas','lattras','teto','tampa','espelho','pc','skidt','alarg','farol','quinas','conchas','colunas','embt','simbolo','envteto','envcol'],
+   vidros:{dia:'img/tras-m-vidro-dia.png',tras:'img/tras-m-vidro-tras.png'},
+   pts:{envteto:[56,15.6],envcol:[52.7,19.5],simbolo:[11.6,42.5],paralama:[9.3,40.7],portas:[22.8,50.8],lattras:[47.8,46.6],teto:[55.3,30.4],tampa:[87.2,44],espelho:[13.4,34.5],pc:[54,73.7],skidt:[92.1,66.9],alarg:[30.9,71.3],farol:[58.1,47.1],embt:[88.6,42],quinas:[23.3,47],conchas:[20.9,41.9],colunas:[27.2,27.3],'vidro-dia':[21.6,31.5],'vidro-tras':[69.2,25.1]}}
+ }};
+const NOME={capo:'Capô',paralama:'Para-lamas',portas:'Portas',lattras:'Laterais traseiras',teto:'Teto e colunas',tampa:'Tampa e estepe',espelho:'Retrovisores',pc:'Para-choques',skidf:'Proteção dianteira',skidt:'Proteção traseira',alarg:'Alargadores e saias',moldura:'Moldura dos faróis',farol:'Faróis e lanternas',quinas:'Quinas de porta',conchas:'Conchas das maçanetas',colunas:'Colunas black piano',embf:'Emblema dianteiro',embt:'Emblemas traseiros',simbolo:'Símbolo do para-lama',envteto:'Teto',envcol:'Colunas'};
+const DESC={capo:'a tampa do motor',paralama:'em volta das rodas da frente',pc:'só a parte pintada da frente, onde mais bate pedra',farol:'evita amarelar e trincar',espelho:'as capas dos espelhos',portas:'as 4 portas',lattras:'a lateral atrás das portas',tampa:'a porta de trás com o estepe',teto:'teto e colunas',quinas:'a borda das portas, que bate na parede',conchas:'onde a unha risca ao abrir a porta',colunas:'as partes pretas brilhantes entre os vidros',skidf:'peça prata embaixo da frente',skidt:'peça prata embaixo da traseira',embf:'letreiro HAVAL da grade',embt:'HAVAL, H7 e GWM da traseira',simbolo:'o quadradinho cinza do para-lama',envteto:'o teto inteiro',envcol:'as colunas ao lado do para-brisa'};
+const SERV={
+ pel:{t:'Películas',s:'Vidros e faróis',d:'Filme no vidro que barra calor e sol e dá privacidade. Escolha o tom e veja na foto.'},
+ ppf:{t:'PPF',s:'Proteção',d:'Filme transparente e invisível que protege a pintura de pedra, risco e unha. Marque onde quer.',pecas:['capo','paralama','pc','farol','espelho','portas','lattras','tampa','teto'],kit:['capo','paralama','pc','farol','espelho'],peq:['quinas','conchas','colunas']},
+ cd:{t:'Chrome delete',s:'Peças prata',d:'Deixa preto as peças prata (aço escovado), para um visual mais esportivo. Escolha quais.',pecas:['espelho','skidf','skidt','embf','embt','simbolo','envteto','envcol']},
+ env:{t:'Envelopamento',s:'Cor',d:'Um adesivo que muda a cor do carro. A pintura original fica protegida por baixo e dá para tirar depois.',pecas:['envteto','envcol','capo','paralama','portas','lattras','tampa','espelho']}
+};
+const ORDEM=['pel','ppf','cd','env'];
+const CORES=[['preto','Preto','#0b0c0e'],['branco','Branco','#eceef0'],['prata','Prata','#b4b9bf'],['nardo','Cinza Nardo','#7f8486'],['grafite','Grafite','#3f444b'],['vermelho','Vermelho','#b3121c'],['laranja','Laranja','#e0610f'],['amarelo','Amarelo','#e6b812'],['azul','Azul','#1f5fd6'],['verde','Verde militar','#4b5a3b']];
+const PEL={dia:['Laterais e traseiro',[[0,'Sem','vidro original'],[70,'70%','quase transparente'],[35,'35%','escurece pouco'],[20,'20%','bem escuro'],[5,'5%','o mais escuro']]],
+ pb:['Para-brisa',[[0,'Sem','vidro original'],[70,'70%','quase transparente'],[35,'35%','escurece pouco'],[20,'20%','bem escuro'],[5,'5%','o mais escuro']]]};
+const TINT={0:1,80:.839,70:.659,50:.463,35:.329,20:.212,5:.086};
+// kits de pequenas áreas (preço fechado da MCar); a soleira é interna e não aparece na foto
+const KPEQ=[['quinas','Quinas ou conchas','4 portas',450,['quinas'],0],['entrada','Kit Entrada','quinas + conchas',700,['quinas','conchas'],0],['plus','Kit Plus','+ soleiras das portas',1400,['quinas','conchas'],1],['completo','Kit Completo','+ soleiras + colunas black piano',2100,['quinas','conchas','colunas'],1]];
+const brl=v=>'R$ '+v.toLocaleString('pt-BR')+',00';
+function kpeq(){const s=S.ppf,P=SERV.ppf.peq,on=P.filter(p=>s.p[p]);if(!on.length&&!s.sol)return null;
+ if(on.length===1&&!s.sol)return ['quinas',on[0]==='conchas'?'Conchas':'Quinas','4 portas',450];
+ return KPEQ.find(k=>k[5]===(s.sol?1:0)&&k[4].length===on.length&&k[4].every(p=>s.p[p]))||null;}
+function cor(){const s=S.env;return s.cor==='x'?['x','Cor escolhida',s.hex]:CORES.find(x=>x[0]===s.cor);}
+const env_mapa={paralama:['paralama','moldura']}; // a moldura cor do carro vai junto com o para-lamas no envelopamento
+
+const S={tab:'pel',v:'frente',cmp:false,pos:50,ver:true,
+ pel:{on:false,dia:0,tras:0,pb:0,fume:0},
+ ppf:{on:false,p:{},fin:'brilho',sol:0,fume:0},
+ cd:{on:false,p:{},fin:'brilho'},
+ env:{on:false,p:{},fin:'brilho',cor:'preto',hex:'#0b0c0e'}};
+
+const $=id=>document.getElementById(id);
+const cvs=$('cvs'),cv=$('cv'),ctx=cv.getContext('2d'),baseImg=$('base');
+
+/* ===== cor: sRGB <-> Lab ===== */
+const LIN=new Float32Array(256);for(let i=0;i<256;i++){const c=i/255;LIN[i]=c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4);}
+const GAM=new Uint8ClampedArray(4097);for(let i=0;i<=4096;i++){const c=i/4096;GAM[i]=Math.round(255*(c<=.0031308?c*12.92:1.055*Math.pow(c,1/2.4)-.055));}
+const fL=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;
+function lab(hex){const r=LIN[parseInt(hex.slice(1,3),16)],g=LIN[parseInt(hex.slice(3,5),16)],b=LIN[parseInt(hex.slice(5,7),16)];
+ const fx=fL((.4124*r+.3576*g+.1805*b)/.95047),fy=fL(.2126*r+.7152*g+.0722*b),fz=fL((.0193*r+.1192*g+.9505*b)/1.08883);
+ return [116*fy-16,500*(fx-fy),200*(fy-fz)];}
+const T3=new Float32Array(3);
+function lab2rgb(L,a,b){const fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200;
+ const X=.95047*(fx>.206893?fx*fx*fx:(fx-.137931)/7.787),Y=fy>.206893?fy*fy*fy:(fy-.137931)/7.787,Z=1.08883*(fz>.206893?fz*fz*fz:(fz-.137931)/7.787);
+ const r=3.2406*X-1.5372*Y-.4986*Z,g=-.9689*X+1.8758*Y+.0415*Z,c=.0557*X-.204*Y+1.057*Z;
+ T3[0]=GAM[r<=0?0:r>=1?4096:(r*4096)|0];T3[1]=GAM[g<=0?0:g>=1?4096:(g*4096)|0];T3[2]=GAM[c<=0?0:c>=1?4096:(c*4096)|0];}
+function blur(src,w,h,r){ // desfoque por caixa, 2 passadas (aprox. gaussiano)
+ let a=Float32Array.from(src),b=new Float32Array(a.length);
+ for(let p=0;p<2;p++){
+  for(let y=0;y<h;y++){let s=0,o=y*w;for(let x=-r;x<=r;x++)s+=a[o+Math.min(w-1,Math.max(0,x))];
+   for(let x=0;x<w;x++){b[o+x]=s/(2*r+1);s+=a[o+Math.min(w-1,x+r+1)]-a[o+Math.max(0,x-r)];}}
+  for(let x=0;x<w;x++){let s=0;for(let y=-r;y<=r;y++)s+=b[Math.min(h-1,Math.max(0,y))*w+x];
+   for(let y=0;y<h;y++){a[y*w+x]=s/(2*r+1);s+=b[Math.min(h-1,y+r+1)*w+x]-b[Math.max(0,y-r)*w+x];}}
+ }return a;}
+
+/* ===== carregamento das imagens de cada vista ===== */
+const VD={};
+// sem ImageBitmap: no Safari do iPhone ele às vezes desenha em branco. Usa <img> com endereço blob (não "suja" o canvas).
+function img(u){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('imagem '+url0(u)));i.src=u;});}
+function url0(u){return u.startsWith('blob:')?'blob':u;}
+async function abre(url){
+ try{const r=await fetch(url);if(!r.ok)throw 0;const u=URL.createObjectURL(await r.blob());try{const i=await img(u);await (i.decode?i.decode().catch(()=>{}):0);return i;}finally{setTimeout(()=>URL.revokeObjectURL(u),0);}}
+ catch(e){return await img(url);}}
+let PC=null;function pix(im,w,h){if(!PC){PC=document.createElement('canvas');PC.width=w;PC.height=h;}const x=PC.getContext('2d',{willReadFrequently:true});x.clearRect(0,0,w,h);x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data;if(im.close)im.close();return d;}
+function alfa(d){const n=d.length>>2,a=new Uint8Array(n);for(let i=0;i<n;i++)a[i]=d[i*4+3];return a;}
+function carrega(v){
+ if(VD[v])return VD[v].pr;
+ const cfg=CAR.vistas[v],w=cfg.w,h=cfg.h,D=VD[v]={w,h,m:{},vid:{},med:{},ok:false};
+ const lista=[['base',cfg.base],['fume',cfg.fume]].concat(cfg.pecas.map(p=>['p:'+p,'img/'+v+'-p-'+p+'.png']),Object.keys(cfg.vidros).map(k=>['v:'+k,cfg.vidros[k]]));
+ let feitos=0;
+ D.pr=Promise.all(lista.map(async([k,u])=>{
+   const d=pix(await abre(u),w,h);
+   if(k==='base')D.base=d;else if(k==='fume')D.fume=d;else if(k[0]==='p')D.m[k.slice(2)]=alfa(d);else D.vid[k.slice(2)]=alfa(d);
+   feitos++;if(v===S.v)$('carr').textContent='Preparando a simulação… '+Math.round(feitos/lista.length*100)+'%';
+ })).then(()=>{let t=0;for(let i=3;i<D.base.length;i+=4000)t+=D.base[i];if(!t)throw new Error('foto vazia no canvas');prepara(D);D.base=null;D.ok=true;}).catch(e=>{D.err=true;D.msg=String(e&&e.message||e);});
+ return D.pr;}
+function faixa(m,w,h){let a=-1,z=-1;for(let y=0;y<h;y++){const o=y*w;for(let x=0;x<w;x++)if(m[o+x]){if(a<0)a=y;z=y;break;}}return a<0?null:[a,z];}
+function prepara(D){
+ const n=D.w*D.h,b=D.base,L=D.L=new Float32Array(n),B3=D.B3=new Float32Array(n*3);
+ for(let i=0;i<n;i++){const j=i*4;B3[i*3]=b[j];B3[i*3+1]=b[j+1];B3[i*3+2]=b[j+2];L[i]=116*fL(.2126*LIN[b[j]]+.7152*LIN[b[j+1]]+.0722*LIN[b[j+2]])-16;}
+ D.rg={};for(const p in D.m)D.rg[p]=faixa(D.m[p],D.w,D.h);
+ D.rv={};for(const z in D.vid)D.rv[z]=faixa(D.vid[z],D.w,D.h);
+ if(D.fume){const a=new Uint8Array(n);for(let i=0;i<n;i++)a[i]=D.fume[i*4+3];D.rf=faixa(a,D.w,D.h);}
+ D.img=ctx.createImageData(D.w,D.h);
+ for(const p in D.m){const m=D.m[p],hst=new Uint32Array(201);let t=0;
+  for(let i=0;i<n;i++)if(m[i]>128){hst[Math.max(0,Math.min(200,Math.round(L[i]*2)))]++;t++;}
+  let c=0,k=0;for(;k<201;k++){c+=hst[k];if(c>=t/2)break;}D.med[p]=k/2;}
+}
+
+/* ===== pintura (envelopamento e chrome delete) ===== */
+function pinta(D,out,partes,hex,fin,K,emb){
+ const ms=[],md=[];let y0=1e9,y1=-1;partes.forEach(p=>{if(D.m[p]&&D.rg[p]){ms.push(D.m[p]);md.push(D.med[p]);y0=Math.min(y0,D.rg[p][0]);y1=Math.max(y1,D.rg[p][1]);}});
+ if(!ms.length)return;
+ const [Lt,at,bt]=lab(hex),L=D.L,nk=ms.length;
+ const gl=fin!=='fosco'&&Lt<25,KK=gl?Math.max(K,95):K;
+ let Lb=null;if(fin==='fosco'){if(!D.Lb)D.Lb=blur(L,D.w,D.h,5);Lb=D.Lb;}
+ for(let i=y0*D.w,fim=(y1+1)*D.w;i<fim;i++){
+  let u=0,lm=0;for(let k=0;k<nk;k++){const a=ms[k][i];if(a>u){u=a;lm=md[k];}}
+  if(!u)continue;
+  let d=Lb?(Lb[i]-lm)*.6+(L[i]-Lb[i])*.2:L[i]-lm;
+  if(emb===2)d=d>0?16*(1-Math.exp(-d/30)):d*.5;else if(emb)d=d>0?7*(1-Math.exp(-d/25)):d*.3;else if(gl)d*=2.4;
+  if(d>0)d=KK*(1-Math.exp(-d/KK));
+  let Ln=Lt+d;Ln=Ln<0?0:Ln>100?100:Ln;
+  let f=1-(Ln-Lt-8)/45;f=f<.25?.25:f>1?1:f;
+  lab2rgb(Ln,at*f,bt*f);
+  const A=u/255,j=i*3;out[j]+=(T3[0]-out[j])*A;out[j+1]+=(T3[1]-out[j+1])*A;out[j+2]+=(T3[2]-out[j+2])*A;}
+}
+function uniao(D,partes){ // área do PPF + versão desfocada (para o contorno), guardadas até mudar a seleção
+ const ch=partes.join();if(D.uk===ch)return D.U;D.uk=ch;D.U=null;
+ const n=D.w*D.h,U=new Float32Array(n);let tem=false,y0=1e9,y1=-1;
+ partes.forEach(p=>{const m=D.m[p],r=D.rg[p];if(!m||!r)return;tem=true;y0=Math.min(y0,r[0]);y1=Math.max(y1,r[1]);for(let i=r[0]*D.w,f=(r[1]+1)*D.w;i<f;i++){const a=m[i]/255;if(a>U[i])U[i]=a;}});
+ if(!tem)return null;U.y0=Math.max(0,y0-4);U.y1=Math.min(D.h-1,y1+4);U.b=blur(U,D.w,D.h,2);return D.U=U;}
+function sel(k){const o=S[k].p;return (k==='ppf'?SERV.ppf.pecas.concat(SERV.ppf.peq):SERV[k].pecas).filter(p=>o[p]);}
+
+let fila=0;
+function desenha(){if(fila)return;fila=requestAnimationFrame(()=>{fila=0;render();});}
+function render(){try{render0();}catch(e){$('carr').textContent='Erro: '+e.message;cvs.classList.remove('pronto');}}
+function render0(){
+ const D=VD[S.v];if(!D||!D.ok)return;
+ const n=D.w*D.h,w=D.w,out=D.out||(D.out=new Float32Array(D.B3.length));out.set(D.B3);
+ // 1. envelopamento
+ if(S.env.on){const ps=[].concat(...sel('env').map(p=>env_mapa[p]||[p]));const c=cor();pinta(D,out,ps,c[2],S.env.fin,42);}
+ // 2. chrome delete / Black Piano
+ if(S.cd.on){const E=['embt','simbolo'],c=sel('cd');pinta(D,out,c.filter(p=>!E.includes(p)&&p!=='espelho'&&p!=='embf'),'#0a0b0d',S.cd.fin,24);pinta(D,out,c.filter(p=>p==='espelho'||p==='embf'),'#0a0b0d',S.cd.fin,24,2);pinta(D,out,c.filter(p=>E.includes(p)),'#0a0b0d',S.cd.fin,24,1);}
+ // 3. películas nos vidros (escurecem na proporção da luz que deixam passar)
+ if(S.pel.on){const TP={70:.85,35:.48,20:.26,5:.12},ex=S.pel.pb?1-.22*(1-TP[S.pel.pb]):1; // película no para-brisa escurece um pouco as laterais (menos luz entra no carro)
+  ['dia','tras','pb'].forEach(z=>{const g=S.pel[z],m=D.vid[z],r=D.rv[z];if(!m||!r)return;if(!g&&(z==='pb'||ex===1))return;const t=(g?(TP[g]||Math.pow(g/100,1/2.2))*(z==='dia'&&g<=35?.78:1):1)*(z!=='pb'?ex:1),h=.5*(1-t); // tons ajustados pelo Marcos (11/12/2026)
+   const f=g===70&&z!=='pb'||g===70?[t*.86,t*.95,Math.min(1,t*1.1)]:[t,t+1/255,Math.min(1,t+3/255)];
+   for(let i=r[0]*w,fim=(r[1]+1)*w;i<fim;i++){const a=m[i];if(!a)continue;const A=a/255,j=i*3;for(let c=0;c<3;c++){const o=out[j+c];out[j+c]=o+A*(o*f[c]+Math.max(0,o-150)*h-o);}}});
+  }
+  if(S.ppf.on&&S.ppf.fume&&D.fume&&D.rf){const F=D.fume,k=1;for(let i=D.rf[0]*w,fim=(D.rf[1]+1)*w;i<fim;i++){const a=F[i*4+3];if(!a)continue;const A=a/255*k,j=i*3;out[j]+=(F[i*4]-out[j])*A;out[j+1]+=(F[i*4+1]-out[j+1])*A;out[j+2]+=(F[i*4+2]-out[j+2])*A;}}
+ // 4. PPF: fosco tira o reflexo (usa o desfoque da foto, guardado); o azul mostra onde o filme entra
+ const U=S.ppf.on?uniao(D,sel('ppf')):null;
+ if(U&&S.ppf.fin==='fosco'){
+  if(!D.Bb){D.Bb=[0,1,2].map(c=>{const ch=new Float32Array(n);for(let i=0;i<n;i++)ch[i]=D.B3[i*3+c];return blur(ch,w,D.h,3);});}
+  for(let i=U.y0*w,fim=(U.y1+1)*w;i<fim;i++){const A=U[i];if(!A)continue;for(let c=0;c<3;c++){const j=i*3+c;out[j]=(out[j]+(D.Bb[c][i]-D.B3[j])*.6*A)*(1-.08*A)+14*A;}}}
+ if(U&&S.ver){const Ub=U.b;
+  for(let i=U.y0*w,fim=(U.y1+1)*w;i<fim;i++){const A=U[i];if(!A&&!Ub[i])continue;const j=i*3,e=Math.min(1,Math.abs(A-Ub[i])*3.2)*.85,t=A*.3;
+   out[j]=out[j]*(1-t)+150*t+255*e*.7;out[j+1]=out[j+1]*(1-t)+205*t+255*e*.8;out[j+2]=out[j+2]*(1-t)+255*t+255*e;}}
+ const o=D.img.data;
+ for(let i=0,j=0,k=0;i<n;i++,j+=3,k+=4){o[k]=out[j];o[k+1]=out[j+1];o[k+2]=out[j+2];o[k+3]=255;}
+ if(cv.width!==D.w){cv.width=D.w;cv.height=D.h;}
+ ctx.putImageData(D.img,0,0);cvs.classList.add('pronto');
+}
+
+/* ===== interface ===== */
+function ligado(k){const s=S[k];if(!s.on)return false;if(k==='pel')return !!(s.dia||s.tras||s.pb);return sel(k).length>0||(k==='ppf'&&!!(s.sol||s.fume));}
+function padrao(k){return; // o cliente escolhe tudo: nada vem marcado
+ const s=S[k];
+ if(k==='pel'&&!(s.dia||s.tras)){s.dia=s.tras=35;}
+ if(k==='ppf'&&!sel(k).length)SERV.ppf.kit.forEach(p=>s.p[p]=true);
+ if(k==='cd'&&!sel(k).length)['espelho','skidf','skidt','embf','embt','simbolo'].forEach(p=>s.p[p]=true);
+ if(k==='env'&&!sel(k).length)s.p.envteto=true;}
+function naVista(p){const ok=CAR.vistas[S.v].pecas.includes(p);if(ok)return '';const o=Object.keys(CAR.vistas).find(v=>CAR.vistas[v].pecas.includes(p));return o?CAR.vistas[o].nome:'';}
+
+function tabs(){
+ $('tabs').innerHTML=ORDEM.map(k=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${S.tab===k}" class="${ligado(k)?'on':''}"><i aria-hidden="true"></i><b>${SERV[k].t}</b><span>${SERV[k].s}</span></button>`).join('');}
+function lv(k,z){const [t,ops]=PEL[z];return `<h3 class="lab">${t}</h3><div class="lv" role="group" aria-label="${t}">${ops.map(o=>`<button type="button" data-pel="${z}" data-g="${o[0]}" aria-pressed="${S.pel[z]===o[0]}">${o[1]}${o[2]?`<small class="${o[3]?'w':''}">${o[2]}</small>`:''}</button>`).join('')}</div>`;}
+function ck(k){const s=S[k],ps=SERV[k].pecas,todas=ps.every(p=>s.p[p]);
+ let h=`<h3 class="lab">Onde aplicar</h3><div class="ck" role="group" aria-label="Onde aplicar">`;
+ if(k==='ppf'){const kit=SERV.ppf.kit,ek=kit.every(p=>s.p[p])&&ps.filter(p=>s.p[p]).length===kit.length;h+=`<button type="button" class="k" data-kit="kit" aria-pressed="${ek}"><i></i>Kit frontal <small>· capô, para-lamas, para-choque, faróis, retrovisores</small></button>`;}
+ h+=`<button type="button" class="k" data-kit="all" aria-pressed="${todas}"><i></i>${k==='cd'?'Todas as peças':'Carro inteiro'}</button>`;
+ h+=ps.map(p=>{const o=naVista(p);return `<button type="button" data-p="${p}" aria-pressed="${!!s.p[p]}"><i></i>${k==='cd'&&p==='envteto'?'Teto Black Piano':k==='cd'&&p==='envcol'?'Colunas Black Piano':NOME[p]}${DESC[p]?`<small class="dsc">${DESC[p]}</small>`:''}${o&&!/tras|diant/i.test(NOME[p])?` <small>· ${o.toLowerCase()}</small>`:''}</button>`;}).join('');
+ return h+'</div>';}
+function fin(k,a,b){const s=S[k];return `<h3 class="lab">Acabamento</h3><div class="fin" role="group" aria-label="Acabamento"><button type="button" data-fin="brilho" aria-pressed="${s.fin==='brilho'}">${a[0]}<small>${a[1]}</small></button><button type="button" data-fin="fosco" aria-pressed="${s.fin==='fosco'}">${b[0]}<small>${b[1]}</small></button></div>`;}
+function peq(){const s=S.ppf,kq=kpeq();
+ return `<h3 class="lab">Pequenas áreas</h3><div class="kp" role="group" aria-label="Kits de pequenas áreas">${KPEQ.map(k=>{const on=!!kq&&kq[0]===k[0]&&(k[0]!=='quinas'||true);return `<button type="button" data-kp="${k[0]}" aria-pressed="${on}"><b>${k[1]}</b><small>${k[2]}</small></button>`;}).join('')}</div>
+ <div class="ck" role="group" aria-label="Pequenas áreas avulsas">${SERV.ppf.peq.map(p=>`<button type="button" data-p="${p}" aria-pressed="${!!s.p[p]}"><i></i>${NOME[p]}</button>`).join('')}<button type="button" data-sol="1" aria-pressed="${!!s.sol}"><i></i>Soleiras <small>· parte interna</small></button></div><h3 class="lab">PPF fumê</h3><div class="ck"><button type="button" data-fume="1" aria-pressed="${!!s.fume}"><i></i>Faróis e lanternas escuros</button></div>`;}
+function toqueVidro(e){const D=VD[S.v];if(!D||!D.ok)return;const r=cvs.getBoundingClientRect();
+ const i=Math.floor((e.clientY-r.top)/r.height*D.h)*D.w+Math.floor((e.clientX-r.left)/r.width*D.w);
+ const s=S.pel;if(!['dia','tras'].some(z=>D.vid[z]&&D.vid[z][i]>110))return;
+ if((s.dia||s.tras)&&s.on){s.dia=s.tras=0;aviso('Saiu: película dos vidros');}else{s.dia=s.tras=35;s.on=true;aviso('Entrou: película G35 nos vidros');}
+ tudo();}
+function passo(){
+ const k=S.tab,s=S[k],i=ORDEM.indexOf(k);
+ let h=`<p class="kick">Passo ${i+1} de ${ORDEM.length}</p><h2 class="disp">${SERV[k].t}</h2>
+ <button type="button" class="sw" role="switch" id="sw" aria-checked="${s.on}"><i aria-hidden="true"></i>${s.on?'No meu projeto':'Fora do projeto · toque para incluir'}</button><p class="desc">${SERV[k].d}</p><div class="opts${s.on?'':' off'}">`;
+ if(k==='pel')h+=lv(k,'dia')+lv(k,'pb')+`<p class="mini">A porcentagem é quanto de luz passa pelo vidro. Quanto menor o número, mais escuro fica: 70% quase não muda, 5% quase não deixa ver de fora. Toque no vidro da foto para pôr ou tirar.</p>`;
+ if(k==='ppf')h+=ck(k)+peq()+fin(k,['Brilho','Invisível, mantém o brilho'],['Fosco','Deixa a pintura acetinada']);
+ if(k==='cd')h+=ck(k)+fin(k,['Black Piano','Preto brilhante'],['Preto fosco','Sem reflexo']);
+ if(k==='env'){const c=cor(),tbp=S.env.on&&S.env.cor==='preto'&&S.env.fin==='brilho'&&sel('env').join()==='envteto';h+=`<div class="kp" style="grid-template-columns:1fr"><button type="button" data-tbp="1" aria-pressed="${tbp}"><b>Teto Black Piano</b><small>só o teto em preto brilhante</small></button></div>`+ck(k)+fin(k,['Brilho','Reflexo de espelho'],['Fosco','Sem reflexo'])+`<h3 class="lab">Cor</h3><div class="cores" role="group" aria-label="Cor">${CORES.map(x=>`<button type="button" data-cor="${x[0]}" aria-pressed="${s.cor===x[0]}" aria-label="${x[1]}" title="${x[1]}" style="background:${x[2]}"></button>`).join('')}<label class="cx${s.cor==='x'?' on':''}" title="Qualquer cor" style="${s.cor==='x'?'background:'+s.hex:''}"><input type="color" id="corx" value="${s.hex}" aria-label="Escolher qualquer cor"><span aria-hidden="true">+</span></label></div><p class="cornome" id="cornome">${c[1]} ${s.fin}${s.cor==='x'?' · '+s.hex.toUpperCase():''}</p>`;}
+ const a=ORDEM[i-1],p=ORDEM[i+1];
+ h+=`</div><div class="prox"><button type="button" data-ir="${a||''}" ${a?'':'disabled'}>← ${a?SERV[a].t:''}</button><button type="button" data-ir="${p||''}" ${p?'':'disabled'}>${p?SERV[p].t:''} →</button></div>`;
+ $('step').innerHTML=h;$('step').setAttribute('aria-label',SERV[k].t);}
+
+function resumo(){
+ const R=[];
+ if(ligado('pel')){const s=S.pel,x=[];if(s.dia)x.push('laterais e traseiro G'+s.dia);if(s.pb)x.push('para-brisa G'+s.pb);R.push(['pel','Películas',x.join(' · '),x.join(', ')]);}
+ if(ligado('ppf')){const s=S.ppf,P=SERV.ppf.pecas,ps=P.filter(p=>s.p[p]),kit=SERV.ppf.kit,x=[],y=[];
+  if(ps.length){const nome=ps.length===P.length?'carro inteiro':(ps.length===kit.length&&kit.every(p=>s.p[p])?'kit frontal':ps.length+(ps.length>1?' peças':' peça'));
+   x.push(nome);y.push(nome==='carro inteiro'?nome:nome==='kit frontal'?'kit frontal ('+ps.map(p=>NOME[p].toLowerCase()).join(', ')+')':ps.map(p=>NOME[p].toLowerCase()).join(', '));}
+  const kq=kpeq(),pq=SERV.ppf.peq.filter(p=>s.p[p]);
+  if(kq){x.push(kq[1].toLowerCase());y.push((kq[0]==='quinas'?'PPF '+kq[1].toLowerCase()+' (4 portas)':kq[1]+' pequenas áreas ('+kq[4].map(p=>NOME[p].toLowerCase()).concat(kq[5]?['soleiras']:[]).join(', ')+')'));}
+  else if(pq.length||s.sol){const l=pq.map(p=>NOME[p].toLowerCase());if(s.sol)l.push('soleiras');x.push(l.join(', '));y.push(l.join(', '));}
+  if(s.fume){x.push('fumê faróis');y.push('PPF fumê nos faróis e lanternas');}
+  R.push(['ppf','PPF',x.join(' + ')+' · '+s.fin,y.join(' + ')+' · '+s.fin]);}
+ if(ligado('cd')){const s=S.cd,ps=sel('cd'),f=s.fin==='brilho'?'Black Piano':'preto fosco';R.push(['cd','Chrome delete',ps.length+(ps.length>1?' peças':' peça')+' · '+f,ps.map(p=>NOME[p].toLowerCase()).join(', ')+' · '+f]);}
+ if(ligado('env')){const s=S.env,ps=sel('env'),c=(s.cor==='x'?'cor '+s.hex.toUpperCase():cor()[1].toLowerCase());const onde=ps.length===SERV.env.pecas.length?'carro inteiro':ps.map(p=>NOME[p].toLowerCase()).join(', ');R.push(['env','Envelopamento',onde+' · '+c+' '+s.fin,onde+' · '+c+' '+s.fin]);}
+ return R;}
+function soma(){
+ const R=resumo(),n=R.length;
+ $('pills').innerHTML=n?R.map(r=>`<span class="pill"><span><b>${r[1]}</b> ${r[2]}</span><button type="button" data-tira="${r[0]}" aria-label="Tirar ${r[1]} do projeto">×</button></span>`).join(''):'<p class="vazio">Escolha os serviços nas abas. Eles aparecem aqui.</p>';
+ const t=n?n+(n>1?' serviços':' serviço')+' · valor sob avaliação':'nenhum serviço ainda';$('totn').textContent=t;
+ $('mtot').innerHTML='<b>Seu projeto</b>'+(n?n+(n>1?' serviços':' serviço'):'Nenhum serviço ainda');
+ const txt='Olá, MCar! Montei o projeto da minha '+CAR.nome+' no simulador:\n'+(n?R.map(r=>'• '+r[1]+': '+r[3]).join('\n'):'(ainda não escolhi)')+'\n\nPode me passar os valores?';
+ const u='https://wa.me/'+CAR.wa+'?text='+encodeURIComponent(txt);$('wa').href=u;$('wa2').href=u;S.txt=txt;}
+function pontos(){
+ const P=CAR.vistas[S.v].pts,k=S.tab,L=[];
+ if(S[k].on){if(k==='pel'){}
+  else{let ps=sel(k);if(k==='env'&&ps.includes('paralama')&&P.moldura)ps=ps.concat('moldura');L.push(...ps);}}
+ L.length=0;$('pts').innerHTML=L.filter(p=>P[p]).map(p=>`<span style="left:${P[p][0]}%;top:${P[p][1]}%"></span>`).join('');}
+function cap(){
+ const k=S.tab;$('bVer').hidden=!(k==='ppf'&&ligado('ppf'));
+ const nota=k==='ppf'&&ligado('ppf')&&S.ver;$('cap').classList.toggle('ppf',nota);
+ $('cap').innerHTML=nota?'<b>Azul</b> = onde entra o PPF. O filme é transparente.':(k==='pel'?'Escolha o tom de cada vidro.':'Toque numa peça da foto para pôr ou tirar.');}
+function guarda(){try{sessionStorage.setItem('simH7',JSON.stringify({tab:S.tab,pel:S.pel,ppf:S.ppf,cd:S.cd,env:S.env}));}catch(e){}}
+(function(){try{const o=JSON.parse(sessionStorage.getItem('simH7')||'null');if(o)['tab','pel','ppf','cd','env'].forEach(k=>{if(o[k]!==undefined)S[k]=k==='tab'?o[k]:Object.assign(S[k],o[k]);});}catch(e){}})();
+function tudo(){tabs();passo();soma();pontos();cap();desenha();guarda();}
+let tt;function aviso(t){const n=$('toast');n.textContent=t;n.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>n.classList.remove('on'),2800);}
+
+/* eventos */
+let dica=false;
+$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;tudo();
+ if(!dica&&S.tab!=='pel'){dica=true;aviso('Dica: toque numa peça da foto para pôr ou tirar');}};
+$('tabs').onkeydown=e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=ORDEM.indexOf(S.tab),j=(i+(e.key==='ArrowRight'?1:3))%4;S.tab=ORDEM[j];tudo();$('tabs').querySelector(`[data-tab=${S.tab}]`).focus();};
+$('step').onclick=e=>{
+ const k=S.tab,s=S[k],t=e.target.closest('button');if(!t)return;
+ const fk=t.id?'#'+t.id:['pel','g','p','kit','fin','cor'].filter(x=>t.dataset[x]!==undefined).map(x=>`[data-${x}="${t.dataset[x]}"]`).join('');
+ setTimeout(()=>{if(fk&&document.activeElement===document.body){const n=$('step').querySelector(fk);if(n)n.focus({preventScroll:true});}},0);
+ if(t.id==='sw'){s.on=!s.on;if(s.on)padrao(k);}
+ else if(t.dataset.ir){S.tab=t.dataset.ir;tudo();$('step').scrollIntoView({block:'start'});return;}
+ else if(t.dataset.pel){const g=+t.dataset.g;if(t.dataset.pel==='pb')s.pb=g;else s.dia=s.tras=g;s.on=true;}
+ else if(t.dataset.fume){s.fume=s.fume?0:1;s.on=true;}
+ else if(t.dataset.p){const p=t.dataset.p;s.p[p]=!s.p[p];s.on=true;const o=naVista(p);if(s.p[p]&&o)aviso(NOME[p]+' aparece na vista '+o);}
+ else if(t.dataset.kit){const ps=t.dataset.kit==='kit'?SERV.ppf.kit:SERV[k].pecas,lig=t.getAttribute('aria-pressed')!=='true';SERV[k].pecas.forEach(p=>s.p[p]=t.dataset.kit==='kit'?(lig&&ps.includes(p)):lig);s.on=true;}
+ else if(t.dataset.kp){const k2=KPEQ.find(x=>x[0]===t.dataset.kp),lig=t.getAttribute('aria-pressed')!=='true';SERV.ppf.peq.forEach(p=>s.p[p]=lig&&k2[4].includes(p));s.sol=lig?k2[5]:0;s.on=true;}
+ else if(t.dataset.tbp){const lig=t.getAttribute('aria-pressed')!=='true';SERV.env.pecas.forEach(p=>s.p[p]=false);if(lig){s.p.envteto=true;s.cor='preto';s.fin='brilho';s.on=true;}else s.on=false;}
+ else if(t.dataset.sol){s.sol=s.sol?0:1;s.on=true;}
+ else if(t.dataset.fin){s.fin=t.dataset.fin;s.on=true;}
+ else if(t.dataset.cor){s.cor=t.dataset.cor;s.on=true;if(!sel(k).length)padrao(k);}
+ tudo();};
+$('step').addEventListener('input',e=>{if(e.target.id!=='corx')return;const s=S.env;s.cor='x';s.hex=e.target.value;s.on=true;if(!sel('env').length)padrao('env');
+ const l=e.target.parentNode;l.classList.add('on');l.style.background=s.hex;$('cornome').textContent='Cor escolhida '+s.fin+' · '+s.hex.toUpperCase();desenha();soma();});
+$('step').addEventListener('change',e=>{if(e.target.id==='corx')tudo();});
+$('pills').onclick=e=>{const b=e.target.closest('[data-tira]');if(!b)return;S[b.dataset.tira].on=false;tudo();};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(S.v===b.dataset.v)return;S.v=b.dataset.v;
+ document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ zoom(1);baseImg.src=CAR.vistas[S.v].base;cvs.classList.remove('pronto');$('carr').textContent='Preparando a simulação…';
+ carrega(S.v).then(()=>{if(VD[S.v].err)$('carr').textContent='Não deu para carregar. Atualize a página.';tudo();});pontos();});
+$('bCmp').onclick=()=>{zoom(1);if(!S.cmp&&!ORDEM.some(ligado))aviso('Escolha um serviço para comparar');S.cmp=!S.cmp;$('bCmp').setAttribute('aria-pressed',S.cmp);cvs.classList.toggle('cmp-on',S.cmp);lado();};
+$('bVer').onclick=()=>{S.ver=!S.ver;$('bVer').setAttribute('aria-pressed',S.ver);cap();desenha();};
+$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(S.txt);aviso('Resumo copiado');}catch(e){aviso('Não deu para copiar aqui');}};
+function lado(){cv.style.clipPath=S.cmp?'inset(0 0 0 '+S.pos+'%)':'none';$('cmp').style.left=S.pos+'%';$('cmp').setAttribute('aria-valuenow',Math.round(S.pos));}
+const Z={s:1,x:0,y:0};let pan=null;
+function zap(){const r=cvs.getBoundingClientRect(),w=r.width,h=r.height;Z.x=Math.min(0,Math.max(w-w*Z.s,Z.x));Z.y=Math.min(0,Math.max(h-h*Z.s,Z.y));
+ $('zm').style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`;cvs.classList.toggle('z',Z.s>1);$('zOut').disabled=Z.s<=1;$('zIn').disabled=Z.s>=4;}
+function zoom(n,cx,cy){const r=cvs.getBoundingClientRect();cx=cx??r.width/2;cy=cy??r.height/2;const k=n/Z.s;Z.x=cx-(cx-Z.x)*k;Z.y=cy-(cy-Z.y)*k;Z.s=n;zap();}
+$('zIn').onclick=()=>zoom(Math.min(4,Z.s+1));$('zOut').onclick=()=>zoom(Math.max(1,Z.s-1));
+cvs.addEventListener('dblclick',e=>{const r=cvs.getBoundingClientRect();zoom(Z.s>=3?1:Z.s+1,e.clientX-r.left,e.clientY-r.top);});
+cvs.addEventListener('wheel',e=>{if(!e.ctrlKey&&Z.s===1&&e.deltaY>0)return;e.preventDefault();const r=cvs.getBoundingClientRect();zoom(Math.max(1,Math.min(4,Z.s*(e.deltaY<0?1.25:.8))),e.clientX-r.left,e.clientY-r.top);},{passive:false});
+['gesturestart','gesturechange'].forEach(t=>cvs.addEventListener(t,e=>e.preventDefault()));
+let arr=false,x0=0,y0=0;const PT=new Map();let pin=null;
+function pd(t){const a=t[0],b=t[1];return {d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2};}
+cvs.addEventListener('touchstart',e=>{if(e.touches.length===2){const q=pd(e.touches);pin={d:q.d,s:Z.s};pan=null;arr=false;e.preventDefault();}},{passive:false});
+cvs.addEventListener('touchmove',e=>{if(pin&&e.touches.length===2){e.preventDefault();const q=pd(e.touches),r=cvs.getBoundingClientRect();zoom(Math.max(1,Math.min(4,pin.s*q.d/pin.d)),q.x-r.left,q.y-r.top);}else if(Z.s>1&&e.touches.length===1)e.preventDefault();},{passive:false});
+cvs.addEventListener('touchend',e=>{if(e.touches.length<2&&pin){pin=null;x0=-1e4;}},{passive:false});
+function mv(x){const r=cvs.getBoundingClientRect();S.pos=Math.max(0,Math.min(100,(x-r.left)/r.width*100));lado();}
+cvs.addEventListener('pointerdown',e=>{if(e.target.closest('.zb'))return;PT.set(e.pointerId,{x:e.clientX,y:e.clientY});if(PT.size>1){pan=null;arr=false;return;}x0=e.clientX;y0=e.clientY;if(!S.cmp){if(Z.s>1){pan={x:Z.x,y:Z.y};$('zm').classList.add('arr');cvs.setPointerCapture(e.pointerId);}return;}arr=true;cvs.setPointerCapture(e.pointerId);mv(e.clientX);});
+cvs.addEventListener('pointercancel',e=>{PT.delete(e.pointerId);pin=null;arr=false;pan=null;});
+cvs.addEventListener('pointermove',e=>{if(PT.has(e.pointerId))PT.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pin)return;if(pan){Z.x=pan.x+e.clientX-x0;Z.y=pan.y+e.clientY-y0;zap();return;}if(arr)mv(e.clientX);});
+cvs.addEventListener('pointerup',e=>{const era=PT.size;PT.delete(e.pointerId);if(pin||era>1){x0=-1e4;return;}if(e.target.closest('.zb'))return;if(pan){pan=null;$('zm').classList.remove('arr');}if(arr){arr=false;return;}
+ if(Math.hypot(e.clientX-x0,e.clientY-y0)>8)return;
+ if(S.tab==='pel'){toqueVidro(e);return;}
+ const D=VD[S.v];if(!D||!D.ok)return;const r=cvs.getBoundingClientRect();
+ const i=Math.floor((e.clientY-r.top)/r.height*D.h)*D.w+Math.floor((e.clientX-r.left)/r.width*D.w);
+ let best='',ba=110;(S.tab==='ppf'?SERV.ppf.peq.concat(SERV.ppf.pecas):SERV[S.tab].pecas).forEach(p=>{const m=D.m[p]||(p==='paralama'&&S.tab==='env'?D.m.moldura:null);if(m&&m[i]>ba){ba=m[i];best=p;}});
+ if(S.tab==='env'&&!best&&D.m.moldura&&D.m.moldura[i]>110)best='paralama';
+ if(!best)return;const s=S[S.tab];s.p[best]=!s.p[best];s.on=true;aviso((s.p[best]?'Entrou: ':'Saiu: ')+NOME[best]);tudo();});
+$('cmp').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')S.pos=Math.max(0,S.pos-5);else if(e.key==='ArrowRight')S.pos=Math.min(100,S.pos+5);else return;lado();});
+
+tudo();
+carrega('frente').then(()=>{if(VD.frente.err){$('carr').textContent='Não deu para carregar ('+(VD.frente.msg||'?')+'). Atualize a página.';return;}render();});
+}
+</script>
+</body>
+</html>
