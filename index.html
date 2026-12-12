@@ -62,12 +62,14 @@ button{font-family:inherit;color:inherit;cursor:pointer;font-size:inherit}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
 .cmp-on .pts{display:none}
 .wm{position:absolute;right:12px;bottom:10px;height:26px;width:auto;opacity:.85;pointer-events:none}
+.mk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.2}
+.mk.forte{opacity:.5}
 .cmp{position:absolute;top:0;bottom:0;width:0;left:50%;display:none;z-index:5}
 .cmp i{position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.6)}
 .cmp b{position:absolute;top:50%;left:-20px;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:14px;cursor:ew-resize;box-shadow:0 4px 16px rgba(0,0,0,.5)}
 .cmp-on .cmp{display:block}
 .lbl{position:absolute;top:10px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.65);padding:5px 8px;display:none;z-index:4}
-.lbl.a{left:10px}.lbl.d{right:10px}
+.lbl.a{left:10px}.lbl.d{right:58px}
 .cmp-on .lbl{display:block}
 .toast{position:absolute;left:50%;bottom:12px;max-width:calc(100% - 20px);width:max-content;translate:-50% 0;text-align:center;z-index:7;background:rgba(5,7,11,.9);border-left:3px solid var(--blue2);color:#fff;font-size:.82rem;font-weight:600;padding:9px 12px;border-radius:3px;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
 .toast.on{opacity:1;transform:none}
@@ -201,7 +203,8 @@ button{font-family:inherit;color:inherit;cursor:pointer;font-size:inherit}
       <div class="cvs" id="cvs">
         <div class="zm" id="zm"><img id="base" src="img/frente.jpg" alt="GWM Haval H7 na simulação" width="1208" height="906">
         <canvas id="cv" width="1208" height="906" aria-hidden="true"></canvas>
-        <div class="pts" id="pts"></div></div>
+        <div class="pts" id="pts"></div>
+        <svg class="mk" id="mk" viewBox="0 0 1208 906" aria-hidden="true"><defs><pattern id="mkp" width="400" height="230" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><g font-family="Barlow Condensed,Arial Narrow,sans-serif" font-style="italic" font-weight="800" fill="#fff" stroke="#05070b" stroke-opacity=".55" paint-order="stroke"><text x="10" y="70" font-size="58" stroke-width="3">MCAR</text><text x="12" y="98" font-size="22" stroke-width="2">@mcardetalhamento</text><text x="210" y="185" font-size="58" stroke-width="3">MCAR</text><text x="212" y="213" font-size="22" stroke-width="2">@mcardetalhamento</text></g></pattern></defs><rect width="1208" height="906" fill="url(#mkp)"/></svg></div>
         <div class="zb"><button type="button" id="zIn" aria-label="Aproximar">+</button><button type="button" id="zOut" aria-label="Afastar" disabled>−</button></div>
         <span class="lbl a">Original</span><span class="lbl d">Com o projeto</span>
         <div class="cmp" id="cmp" role="slider" tabindex="0" aria-label="Comparar original e projeto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i><b>&#8596;</b></div>
@@ -233,7 +236,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;font-size:inherit}
     </section>
   </aside>
 </main>
-<p class="foot">Simulação feita pela MCar Detalhamento Automotivo (Lages/SC) sobre a foto do carro. O tom real pode variar um pouco com a luz.</p>
+<p class="foot">Simulação feita pela MCar Detalhamento Automotivo (Lages/SC) sobre a foto do carro. O tom real pode variar um pouco com a luz.<br><b>© 2026 MCar Detalhamento Automotivo.</b> Simulador exclusivo da MCar (@mcardetalhamento). Proibido copiar ou usar por terceiros.</p>
 <div class="mbar" id="mbar"><p id="mtot"><b>Seu projeto</b>Nenhum serviço ainda</p><a class="wa" id="wa2" href="#" target="_blank" rel="noopener">Pedir orçamento</a></div>
 
 <script>
@@ -392,6 +395,8 @@ function render0(){
  ctx.putImageData(D.img,0,0);cvs.classList.add('pronto');
 }
 
+/* marca: fora dos endereços da MCar, a marca-d'água fica forte */
+if(!/(^|\.)(mvsassessoriadigital\.github\.io|mcardetalhamento\.com\.br|claude\.ai|claudeusercontent\.com|localhost|127\.0\.0\.1)$/.test(location.hostname))$('mk').classList.add('forte');
 /* ===== interface ===== */
 function ligado(k){const s=S[k];if(!s.on)return false;if(k==='pel')return !!(s.dia||s.tras||s.pb);return sel(k).length>0||(k==='ppf'&&!!(s.sol||s.fume));}
 function padrao(k){return; // o cliente escolhe tudo: nada vem marcado
