@@ -1,11 +1,16 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<!-- © 2026 MCar Detalhamento Automotivo (Lages/SC). Todos os direitos reservados.
+Simulador, código, fotos e máscaras são obra exclusiva da MCar. Proibido copiar, adaptar, hospedar ou reproduzir, no todo ou em parte,
+inclusive com ferramentas de inteligência artificial, sem autorização por escrito. Contato: instagram.com/mcardetalhamento -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Haval H7 · Projeto de personalização · MCar</title>
 <meta name="claude:search" content="Simulador de personalização de carro da MCar Detalhamento Automotivo, feito sobre a foto real de uma GWM Haval H7. A pessoa escolhe películas, PPF, chrome delete e envelopamento em abas, liga e desliga cada serviço, toca nas peças e compara antes e depois. Visual escuro com azul, parecido com um configurador de carro, e um resumo que vira pedido de orçamento pelo WhatsApp.">
 <meta name="description" content="Simulador do seu projeto MCar na foto da sua GWM Haval H7: películas, PPF, chrome delete e envelopamento.">
+<meta name="author" content="MCar Detalhamento Automotivo">
+<meta name="copyright" content="© 2026 MCar Detalhamento Automotivo. Todos os direitos reservados.">
 <meta name="theme-color" content="#05070b">
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/logo-mcar.png">
@@ -62,7 +67,14 @@ button{font-family:inherit;color:inherit;cursor:pointer;font-size:inherit}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
 .cmp-on .pts{display:none}
 .wm{position:absolute;right:12px;bottom:10px;height:26px;width:auto;opacity:.85;pointer-events:none}
-.mk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.2}
+.mk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.11}
+img{-webkit-touch-callout:none;-webkit-user-drag:none}
+.dono{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 12px;border:1px solid rgba(91,188,255,.35);border-radius:3px;background:rgba(22,115,196,.12);font-size:.76rem;line-height:1.35;color:#cfe6fb}
+.dono img{height:18px;width:auto;flex:none}.dono b{color:#fff}
+.capa{position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:#05070b;transition:opacity .45s}
+.capa img{width:min(220px,60vw);height:auto}.capa b{font-family:var(--disp);font-style:italic;font-weight:800;text-transform:uppercase;font-size:1.7rem;line-height:1}
+.capa p{max-width:34ch;color:var(--muted);font-size:.86rem}.capa a{color:#fff;background:#0f5fa8;padding:12px 20px;border-radius:3px;text-decoration:none;font-weight:700}
+.capa.sai{opacity:0;pointer-events:none}
 .mk.forte{opacity:.5}
 .cmp{position:absolute;top:0;bottom:0;width:0;left:50%;display:none;z-index:5}
 .cmp i{position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.6)}
@@ -191,6 +203,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;font-size:inherit}
 </style>
 </head>
 <body>
+<div class="capa" id="capa"><img src="img/logo-mcar.png" alt="MCar Detalhamento Automotivo"><b>Simulador oficial MCar</b><p>© 2026 MCar Detalhamento Automotivo. Todos os direitos reservados.</p></div>
 <header class="top">
   <img src="img/logo-mcar.png" alt="MCar Detalhamento Automotivo" width="760" height="286">
   <p>Projeto exclusivo<b>GWM Haval H7</b></p>
@@ -201,7 +214,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;font-size:inherit}
     <nav class="tabs" id="tabs" role="tablist" aria-label="Serviços"></nav>
     <div class="stage">
       <div class="cvs" id="cvs">
-        <div class="zm" id="zm"><img id="base" src="img/frente.jpg" alt="GWM Haval H7 na simulação" width="1208" height="906">
+        <div class="zm" id="zm"><img id="base" src="img/frente.jpg?v=9" alt="GWM Haval H7 na simulação" width="1208" height="906">
         <canvas id="cv" width="1208" height="906" aria-hidden="true"></canvas>
         <div class="pts" id="pts"></div>
         <svg class="mk" id="mk" viewBox="0 0 1208 906" aria-hidden="true"><defs><pattern id="mkp" width="400" height="230" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><g font-family="Barlow Condensed,Arial Narrow,sans-serif" font-style="italic" font-weight="800" fill="#fff" stroke="#05070b" stroke-opacity=".55" paint-order="stroke"><text x="10" y="70" font-size="58" stroke-width="3">MCAR</text><text x="12" y="98" font-size="22" stroke-width="2">@mcardetalhamento</text><text x="210" y="185" font-size="58" stroke-width="3">MCAR</text><text x="212" y="213" font-size="22" stroke-width="2">@mcardetalhamento</text></g></pattern></defs><rect width="1208" height="906" fill="url(#mkp)"/></svg></div>
@@ -225,6 +238,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;font-size:inherit}
   </section>
 
   <aside class="panel">
+    <p class="dono"><img src="img/logo-mcar.png" alt=""><span><b>Simulador oficial da MCar</b><br>© @mcardetalhamento · Direitos reservados</span></p>
     <section class="step" id="step" role="tabpanel"></section>
     <section class="sum" aria-label="Resumo do projeto">
       <div class="pills" id="pills" aria-live="polite"></div>
@@ -244,22 +258,22 @@ button{font-family:inherit;color:inherit;cursor:pointer;font-size:inherit}
 /* ===== carro: o que muda de um cliente para outro fica só aqui ===== */
 const CAR={marca:'GWM',nome:'Haval H7',wa:'5549991030674',
  vistas:{
-  frente:{nome:'Frente',base:'img/frente.jpg',w:1208,h:906,fume:'img/frente-farol.webp',
-   pecas:['capo','paralama','portas','lattras','teto','espelho','pc','skidf','alarg','farol','moldura','quinas','conchas','colunas','embf','simbolo','envteto','envcol'],
+  frente:{nome:'Frente',base:'img/frente.jpg?v=9',w:1208,h:906,fume:'img/frente-farol.webp',
+   pecas:['capo','paralama','portas','lattras','teto','espelho','pc','skidf','alarg','farol','moldura','quinas','conchas','colunas','embf','simbolo','envteto','envcol','coltras'],
    vidros:{dia:'img/frente-m-vidro-dia.png',tras:'img/frente-m-vidro-tras.png',pb:'img/frente-m-vidro-pb.png'},
    pts:{envteto:[67.3,11.5],envcol:[74.3,11.6],simbolo:[62.6,43],capo:[17.4,46.7],paralama:[39.3,52.6],portas:[79.1,39.7],lattras:[94.3,25.6],teto:[66.2,12.6],espelho:[67.3,29.2],pc:[31.5,83.4],skidf:[17.1,85.9],alarg:[65,67],farol:[28.1,59.8],moldura:[29.1,70.4],embf:[7.6,55.8],quinas:[92.8,32.6],conchas:[78.5,31.1],colunas:[85.7,18],'vidro-dia':[71.3,18.8],'vidro-tras':[83.7,17.4],'vidro-pb':[53.3,24.1]}},
-  tras:{nome:'Traseira',base:'img/tras.jpg',w:1208,h:906,fume:'img/tras-lanterna.webp',
-   pecas:['paralama','portas','lattras','teto','tampa','espelho','pc','skidt','alarg','farol','quinas','conchas','colunas','embt','simbolo','envteto','envcol'],
+  tras:{nome:'Traseira',base:'img/tras.jpg?v=9',w:1208,h:906,fume:'img/tras-lanterna.webp',
+   pecas:['paralama','portas','lattras','teto','tampa','espelho','pc','skidt','alarg','farol','quinas','conchas','colunas','embt','simbolo','envteto','envcol','coltras'],
    vidros:{dia:'img/tras-m-vidro-dia.png',tras:'img/tras-m-vidro-tras.png'},
    pts:{envteto:[56,15.6],envcol:[52.7,19.5],simbolo:[11.6,42.5],paralama:[9.3,40.7],portas:[22.8,50.8],lattras:[47.8,46.6],teto:[55.3,30.4],tampa:[87.2,44],espelho:[13.4,34.5],pc:[54,73.7],skidt:[92.1,66.9],alarg:[30.9,71.3],farol:[58.1,47.1],embt:[88.6,42],quinas:[23.3,47],conchas:[20.9,41.9],colunas:[27.2,27.3],'vidro-dia':[21.6,31.5],'vidro-tras':[69.2,25.1]}}
  }};
-const NOME={capo:'Capô',paralama:'Para-lamas',portas:'Portas',lattras:'Laterais traseiras',teto:'Teto e colunas',tampa:'Tampa e estepe',espelho:'Retrovisores',pc:'Para-choques',skidf:'Proteção dianteira',skidt:'Proteção traseira',alarg:'Alargadores e saias',moldura:'Moldura dos faróis',farol:'Faróis e lanternas',quinas:'Quinas de porta',conchas:'Conchas das maçanetas',colunas:'Colunas black piano',embf:'Emblema dianteiro',embt:'Emblemas traseiros',simbolo:'Símbolo do para-lama',envteto:'Teto',envcol:'Colunas'};
-const DESC={capo:'a tampa do motor',paralama:'em volta das rodas da frente',pc:'só a parte pintada da frente, onde mais bate pedra',farol:'evita amarelar e trincar',espelho:'as capas dos espelhos',portas:'as 4 portas',lattras:'a lateral atrás das portas',tampa:'a porta de trás com o estepe',teto:'teto e colunas',quinas:'a borda das portas, que bate na parede',conchas:'onde a unha risca ao abrir a porta',colunas:'as partes pretas brilhantes entre os vidros',skidf:'peça prata embaixo da frente',skidt:'peça prata embaixo da traseira',embf:'letreiro HAVAL da grade',embt:'HAVAL, H7 e GWM da traseira',simbolo:'o quadradinho cinza do para-lama',envteto:'o teto inteiro',envcol:'as colunas ao lado do para-brisa'};
+const NOME={capo:'Capô',paralama:'Para-lamas',portas:'Portas',lattras:'Laterais traseiras',teto:'Teto e colunas',tampa:'Tampa e estepe',espelho:'Retrovisores',pc:'Para-choques',skidf:'Proteção dianteira',skidt:'Proteção traseira',alarg:'Alargadores e saias',moldura:'Moldura dos faróis',farol:'Faróis e lanternas',quinas:'Quinas de porta',conchas:'Conchas das maçanetas',colunas:'Colunas black piano',embf:'Emblema dianteiro',embt:'Emblemas traseiros',simbolo:'Símbolo do para-lama',envteto:'Teto',envcol:'Colunas',coltras:'Coluna traseira'};
+const DESC={capo:'a tampa do motor',paralama:'em volta das rodas da frente',pc:'só a parte pintada da frente, onde mais bate pedra',farol:'evita amarelar e trincar',espelho:'as capas dos espelhos',portas:'as 4 portas',lattras:'a lateral atrás das portas',tampa:'a porta de trás com o estepe',teto:'teto e colunas',quinas:'a borda das portas, que bate na parede',conchas:'onde a unha risca ao abrir a porta',colunas:'as partes pretas brilhantes entre os vidros',skidf:'peça prata embaixo da frente',skidt:'peça prata embaixo da traseira',embf:'letreiro HAVAL da grade',embt:'HAVAL, H7 e GWM da traseira',simbolo:'o quadradinho cinza do para-lama',envteto:'o teto inteiro',envcol:'as colunas ao lado do para-brisa',coltras:'entre o vidro de trás e a porta traseira'};
 const SERV={
  pel:{t:'Películas',s:'Vidros e faróis',d:'Filme no vidro que barra calor e sol e dá privacidade. Escolha o tom e veja na foto.'},
  ppf:{t:'PPF',s:'Proteção',d:'Filme transparente e invisível que protege a pintura de pedra, risco e unha. Marque onde quer.',pecas:['capo','paralama','pc','farol','espelho','portas','lattras','tampa','teto'],kit:['capo','paralama','pc','farol','espelho'],peq:['quinas','conchas','colunas']},
- cd:{t:'Chrome delete',s:'Peças prata',d:'Deixa preto as peças prata (aço escovado), para um visual mais esportivo. Escolha quais.',pecas:['espelho','skidf','skidt','embf','embt','simbolo','envteto','envcol']},
- env:{t:'Envelopamento',s:'Cor',d:'Um adesivo que muda a cor do carro. A pintura original fica protegida por baixo e dá para tirar depois.',pecas:['envteto','envcol','capo','paralama','portas','lattras','tampa','espelho']}
+ cd:{t:'Chrome delete',s:'Peças prata',d:'Deixa preto as peças prata (aço escovado), para um visual mais esportivo. Escolha quais.',pecas:['espelho','skidf','skidt','embf','embt','simbolo','envteto','envcol','coltras']},
+ env:{t:'Envelopamento',s:'Cor',d:'Um adesivo que muda a cor do carro. A pintura original fica protegida por baixo e dá para tirar depois.',pecas:['envteto','envcol','coltras','capo','paralama','portas','lattras','tampa','espelho']}
 };
 const ORDEM=['pel','ppf','cd','env'];
 const CORES=[['preto','Preto','#0b0c0e'],['branco','Branco','#eceef0'],['prata','Prata','#b4b9bf'],['nardo','Cinza Nardo','#7f8486'],['grafite','Grafite','#3f444b'],['vermelho','Vermelho','#b3121c'],['laranja','Laranja','#e0610f'],['amarelo','Amarelo','#e6b812'],['azul','Azul','#1f5fd6'],['verde','Verde militar','#4b5a3b']];
@@ -310,7 +324,8 @@ const VD={};
 // sem ImageBitmap: no Safari do iPhone ele às vezes desenha em branco. Usa <img> com endereço blob (não "suja" o canvas).
 function img(u){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('imagem '+url0(u)));i.src=u;});}
 function url0(u){return u.startsWith('blob:')?'blob':u;}
-async function abre(url){
+const VER='9'; // mudar a cada troca de foto ou máscara, para o celular não usar a versão antiga guardada
+async function abre(url){if(!url.includes('?'))url+='?v='+VER;
  try{const r=await fetch(url);if(!r.ok)throw 0;const u=URL.createObjectURL(await r.blob());try{const i=await img(u);await (i.decode?i.decode().catch(()=>{}):0);return i;}finally{setTimeout(()=>URL.revokeObjectURL(u),0);}}
  catch(e){return await img(url);}}
 let PC=null;function pix(im,w,h){if(!PC){PC=document.createElement('canvas');PC.width=w;PC.height=h;}const x=PC.getContext('2d',{willReadFrequently:true});x.clearRect(0,0,w,h);x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data;if(im.close)im.close();return d;}
@@ -373,7 +388,7 @@ function render0(){
  // 1. envelopamento
  if(S.env.on){const ps=[].concat(...sel('env').map(p=>env_mapa[p]||[p]));const c=cor();pinta(D,out,ps,c[2],S.env.fin,42);}
  // 2. chrome delete / Black Piano
- if(S.cd.on){const E=['embt','simbolo'],c=sel('cd');pinta(D,out,c.filter(p=>!E.includes(p)&&p!=='espelho'&&p!=='embf'),'#0a0b0d',S.cd.fin,24);pinta(D,out,c.filter(p=>p==='espelho'||p==='embf'),'#0a0b0d',S.cd.fin,24,2);pinta(D,out,c.filter(p=>E.includes(p)),'#0a0b0d',S.cd.fin,24,1);}
+ if(S.cd.on){const E=['embt','simbolo'],c=sel('cd');pinta(D,out,c.filter(p=>!E.includes(p)&&!['espelho','embf','skidt','skidf'].includes(p)),'#0a0b0d',S.cd.fin,24);pinta(D,out,c.filter(p=>['espelho','embf','skidt','skidf'].includes(p)),'#0a0b0d',S.cd.fin,24,2);pinta(D,out,c.filter(p=>E.includes(p)),'#0a0b0d',S.cd.fin,24,1);}
  // 3. películas nos vidros (escurecem na proporção da luz que deixam passar)
  if(S.pel.on){const TP={70:.85,35:.48,20:.26,5:.12},ex=S.pel.pb?1-.22*(1-TP[S.pel.pb]):1; // película no para-brisa escurece um pouco as laterais (menos luz entra no carro)
   ['dia','tras','pb'].forEach(z=>{const g=S.pel[z],m=D.vid[z],r=D.rv[z];if(!m||!r)return;if(!g&&(z==='pb'||ex===1))return;const t=(g?(TP[g]||Math.pow(g/100,1/2.2))*(z==='dia'&&g<=35?.78:1):1)*(z!=='pb'?ex:1),h=.5*(1-t); // tons ajustados pelo Marcos (11/12/2026)
@@ -396,7 +411,10 @@ function render0(){
 }
 
 /* marca: fora dos endereços da MCar, a marca-d'água fica forte */
-if(!/(^|\.)(mvsassessoriadigital\.github\.io|mcardetalhamento\.com\.br|claude\.ai|claudeusercontent\.com|localhost|127\.0\.0\.1)$/.test(location.hostname))$('mk').classList.add('forte');
+const CASA=/(^|\.)(mvsassessoriadigital\.github\.io|mcardetalhamento\.com\.br|claude\.ai|claudeusercontent\.com|localhost|127\.0\.0\.1)$/.test(location.hostname);
+if(CASA)setTimeout(()=>{$('capa').classList.add('sai');setTimeout(()=>$('capa').remove(),500);},1300);
+else{$('mk').classList.add('forte');$('capa').innerHTML='<img src="img/logo-mcar.png" alt="MCar"><b>Este simulador é da MCar</b><p>Esta é uma cópia não autorizada. Fale direto com a MCar Detalhamento Automotivo, em Lages/SC.</p><a href="https://wa.me/'+CAR.wa+'">Falar com a MCar</a>';}
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.stage'))e.preventDefault();});
 /* ===== interface ===== */
 function ligado(k){const s=S[k];if(!s.on)return false;if(k==='pel')return !!(s.dia||s.tras||s.pb);return sel(k).length>0||(k==='ppf'&&!!(s.sol||s.fume));}
 function padrao(k){return; // o cliente escolhe tudo: nada vem marcado
@@ -451,12 +469,26 @@ function resumo(){
  if(ligado('cd')){const s=S.cd,ps=sel('cd'),f=s.fin==='brilho'?'Black Piano':'preto fosco';R.push(['cd','Chrome delete',ps.length+(ps.length>1?' peças':' peça')+' · '+f,ps.map(p=>NOME[p].toLowerCase()).join(', ')+' · '+f]);}
  if(ligado('env')){const s=S.env,ps=sel('env'),c=(s.cor==='x'?'cor '+s.hex.toUpperCase():cor()[1].toLowerCase());const onde=ps.length===SERV.env.pecas.length?'carro inteiro':ps.map(p=>NOME[p].toLowerCase()).join(', ');R.push(['env','Envelopamento',onde+' · '+c+' '+s.fin,onde+' · '+c+' '+s.fin]);}
  return R;}
+// texto do WhatsApp: *negrito* no padrão do aplicativo, um bloco por serviço e uma peça por linha
+function pedido(){
+ const B=[],li=a=>a.map(x=>'• '+x).join('\n');let n=0;
+ const bloco=(t,a,fim)=>B.push('*'+(++n)+'. '+t.toUpperCase()+'*\n'+li(a)+(fim?'\n'+fim:''));
+ if(ligado('pel')){const s=S.pel,x=[],d=(z,v)=>v+'% ('+PEL[z][1].find(o=>o[0]===v)[2]+')';
+  if(s.dia)x.push('Laterais e traseiro: *'+d('dia',s.dia)+'*');if(s.pb)x.push('Para-brisa: *'+d('pb',s.pb)+'*');bloco('Películas',x);}
+ if(ligado('ppf')){const s=S.ppf,P=SERV.ppf.pecas,ps=P.filter(p=>s.p[p]),kit=SERV.ppf.kit,kq=kpeq(),pq=SERV.ppf.peq.filter(p=>s.p[p]),x=[];
+  const pac=ps.length===P.length?'Carro inteiro':ps.length===kit.length&&kit.every(p=>s.p[p])?'Kit frontal':'';
+  x.push(...ps.map(p=>NOME[p]),...pq.map(p=>NOME[p]));if(s.sol)x.push('Soleiras das portas');if(s.fume)x.push('PPF fumê nos faróis e lanternas');
+  const pk=[pac,kq&&kq[0]!=='quinas'?kq[1]+' (pequenas áreas)':''].filter(Boolean).join(' + ');
+  bloco('PPF (proteção da pintura)',x,(pk?'Pacote: *'+pk+'*\n':'')+'Acabamento: *'+(s.fin==='brilho'?'Brilho':'Fosco')+'*');}
+ if(ligado('cd'))bloco('Chrome delete',sel('cd').map(p=>NOME[p]),'Acabamento: *'+(S.cd.fin==='brilho'?'Black Piano':'Preto fosco')+'*');
+ if(ligado('env')){const s=S.env,ps=sel('env');bloco('Envelopamento',ps.length===SERV.env.pecas.length?['Carro inteiro']:ps.map(p=>NOME[p]),'Cor: *'+(s.cor==='x'?'escolhida no simulador ('+s.hex.toUpperCase()+')':cor()[1])+'*\nAcabamento: *'+(s.fin==='brilho'?'Brilho':'Fosco')+'*');}
+ return '*PEDIDO DE ORÇAMENTO · MCar*\n\nOlá! Montei o projeto do meu carro no simulador.\n\n*Veículo:* '+CAR.marca+' '+CAR.nome+'\n*Serviços escolhidos:* '+(n||'ainda não escolhi')+(n?'\n\n'+B.join('\n\n'):'')+'\n\nPode me passar, por favor:\n• *Valor* de cada serviço e o total\n• *Prazo* de entrega\n• *Formas de pagamento*\n\n_Feito no simulador oficial da MCar · @mcardetalhamento_';}
 function soma(){
  const R=resumo(),n=R.length;
  $('pills').innerHTML=n?R.map(r=>`<span class="pill"><span><b>${r[1]}</b> ${r[2]}</span><button type="button" data-tira="${r[0]}" aria-label="Tirar ${r[1]} do projeto">×</button></span>`).join(''):'<p class="vazio">Escolha os serviços nas abas. Eles aparecem aqui.</p>';
  const t=n?n+(n>1?' serviços':' serviço')+' · valor sob avaliação':'nenhum serviço ainda';$('totn').textContent=t;
  $('mtot').innerHTML='<b>Seu projeto</b>'+(n?n+(n>1?' serviços':' serviço'):'Nenhum serviço ainda');
- const txt='Olá, MCar! Montei o projeto da minha '+CAR.nome+' no simulador:\n'+(n?R.map(r=>'• '+r[1]+': '+r[3]).join('\n'):'(ainda não escolhi)')+'\n\nPode me passar os valores?';
+ const txt=pedido();
  const u='https://wa.me/'+CAR.wa+'?text='+encodeURIComponent(txt);$('wa').href=u;$('wa2').href=u;S.txt=txt;}
 function pontos(){
  const P=CAR.vistas[S.v].pts,k=S.tab,L=[];
