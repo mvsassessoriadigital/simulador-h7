@@ -278,7 +278,7 @@ const SERV={
 const ORDEM=['pel','ppf','cd','env'];
 const CORES=[['preto','Preto','#0b0c0e'],['branco','Branco','#eceef0'],['prata','Prata','#b4b9bf'],['nardo','Cinza Nardo','#7f8486'],['grafite','Grafite','#3f444b'],['vermelho','Vermelho','#b3121c'],['laranja','Laranja','#e0610f'],['amarelo','Amarelo','#e6b812'],['azul','Azul','#1f5fd6'],['verde','Verde militar','#4b5a3b']];
 const PEL={dia:['Laterais e traseiro',[[0,'Sem','vidro original'],[70,'70%','quase transparente'],[35,'35%','escurece pouco'],[20,'20%','bem escuro'],[5,'5%','o mais escuro']]],
- pb:['Para-brisa',[[0,'Sem','vidro original'],[70,'70%','quase transparente'],[35,'35%','escurece pouco'],[20,'20%','bem escuro'],[5,'5%','o mais escuro']]]};
+ pb:['Para-brisa',[[0,'Sem','vidro original'],[70,'70%','quase transparente'],[35,'35%','escurece pouco',1],[20,'20%','bem escuro',1],[5,'5%','o mais escuro',1]]]};
 const TINT={0:1,80:.839,70:.659,50:.463,35:.329,20:.212,5:.086};
 // kits de pequenas áreas (preço fechado da MCar); a soleira é interna e não aparece na foto
 const KPEQ=[['quinas','Quinas ou conchas','4 portas',450,['quinas'],0],['entrada','Kit Entrada','quinas + conchas',700,['quinas','conchas'],0],['plus','Kit Plus','+ soleiras das portas',1400,['quinas','conchas'],1],['completo','Kit Completo','+ soleiras + colunas black piano',2100,['quinas','conchas','colunas'],1]];
@@ -427,7 +427,7 @@ function naVista(p){const ok=CAR.vistas[S.v].pecas.includes(p);if(ok)return '';c
 
 function tabs(){
  $('tabs').innerHTML=ORDEM.map(k=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${S.tab===k}" class="${ligado(k)?'on':''}"><i aria-hidden="true"></i><b>${SERV[k].t}</b><span>${SERV[k].s}</span></button>`).join('');}
-function lv(k,z){const [t,ops]=PEL[z];return `<h3 class="lab">${t}</h3><div class="lv" role="group" aria-label="${t}">${ops.map(o=>`<button type="button" data-pel="${z}" data-g="${o[0]}" aria-pressed="${S.pel[z]===o[0]}">${o[1]}${o[2]?`<small class="${o[3]?'w':''}">${o[2]}</small>`:''}</button>`).join('')}</div>`;}
+function lv(k,z){const [t,ops]=PEL[z];return `<h3 class="lab">${t}</h3><div class="lv" role="group" aria-label="${t}">${ops.map(o=>`<button type="button" data-pel="${z}" data-g="${o[0]}" aria-pressed="${S.pel[z]===o[0]}">${o[1]}${o[2]?`<small class="${o[3]?'w':''}">${o[3]?'fora da lei':o[2]}</small>`:''}</button>`).join('')}</div>`;}
 function ck(k){const s=S[k],ps=SERV[k].pecas,todas=ps.every(p=>s.p[p]);
  let h=`<h3 class="lab">Onde aplicar</h3><div class="ck" role="group" aria-label="Onde aplicar">`;
  if(k==='ppf'){const kit=SERV.ppf.kit,ek=kit.every(p=>s.p[p])&&ps.filter(p=>s.p[p]).length===kit.length;h+=`<button type="button" class="k" data-kit="kit" aria-pressed="${ek}"><i></i>Kit frontal <small>· capô, para-lamas, para-choque, faróis, retrovisores</small></button>`;}
@@ -447,7 +447,7 @@ function passo(){
  const k=S.tab,s=S[k],i=ORDEM.indexOf(k);
  let h=`<p class="kick">Passo ${i+1} de ${ORDEM.length}</p><h2 class="disp">${SERV[k].t}</h2>
  <button type="button" class="sw" role="switch" id="sw" aria-checked="${s.on}"><i aria-hidden="true"></i>${s.on?'No meu projeto':'Fora do projeto · toque para incluir'}</button><p class="desc">${SERV[k].d}</p><div class="opts${s.on?'':' off'}">`;
- if(k==='pel')h+=lv(k,'dia')+lv(k,'pb')+`<p class="mini">A porcentagem é quanto de luz passa pelo vidro. Quanto menor o número, mais escuro fica: 70% quase não muda, 5% quase não deixa ver de fora. Toque no vidro da foto para pôr ou tirar.</p>`;
+ if(k==='pel')h+=lv(k,'dia')+lv(k,'pb')+`<p class="mini">A porcentagem é quanto de luz passa pelo vidro. Quanto menor o número, mais escuro fica: 70% quase não muda, 5% quase não deixa ver de fora. Toque no vidro da foto para pôr ou tirar.</p><p class="mini"><b>Pela lei:</b> no para-brisa e nos vidros das portas da frente, a película precisa deixar passar pelo menos 70% de luz.</p>`;
  if(k==='ppf')h+=ck(k)+peq()+fin(k,['Brilho','Invisível, mantém o brilho'],['Fosco','Deixa a pintura acetinada']);
  if(k==='cd')h+=ck(k)+fin(k,['Black Piano','Preto brilhante'],['Preto fosco','Sem reflexo']);
  if(k==='env'){const c=cor(),tbp=S.env.on&&S.env.cor==='preto'&&S.env.fin==='brilho'&&sel('env').join()==='envteto';h+=`<div class="kp" style="grid-template-columns:1fr"><button type="button" data-tbp="1" aria-pressed="${tbp}"><b>Teto Black Piano</b><small>só o teto em preto brilhante</small></button></div>`+ck(k)+fin(k,['Brilho','Reflexo de espelho'],['Fosco','Sem reflexo'])+`<h3 class="lab">Cor</h3><div class="cores" role="group" aria-label="Cor">${CORES.map(x=>`<button type="button" data-cor="${x[0]}" aria-pressed="${s.cor===x[0]}" aria-label="${x[1]}" title="${x[1]}" style="background:${x[2]}"></button>`).join('')}<label class="cx${s.cor==='x'?' on':''}" title="Qualquer cor" style="${s.cor==='x'?'background:'+s.hex:''}"><input type="color" id="corx" value="${s.hex}" aria-label="Escolher qualquer cor"><span aria-hidden="true">+</span></label></div><p class="cornome" id="cornome">${c[1]} ${s.fin}${s.cor==='x'?' · '+s.hex.toUpperCase():''}</p>`;}
